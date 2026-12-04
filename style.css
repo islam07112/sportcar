@@ -1,0 +1,128 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(198, 248, 231);
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Солнце */
+body::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  right: 50px;
+  width: 60px;
+  height: 60px;
+  background-color: rgb(235, 235, 5);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(235, 235, 5, 0.8);
+}
+
+/* Дорога (асфальт) */
+body::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background-color: #333;
+  z-index: 1;
+}
+
+/* Разметка на дороге */
+.road-line {
+  position: absolute;
+  bottom: 45px;
+  left: 0;
+  width: 200%;
+  height: 10px;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    to right,
+    #fff 0px,
+    #fff 40px,
+    transparent 40px,
+    transparent 80px
+  );
+  animation: roadMove 4s ease-out forwards;
+}
+
+/* Кузов машины (строго 200px по ширине) */
+.car {
+  position: absolute;
+  bottom: 115px;
+  left: -200px; /* Старт строго за левым краем экрана */
+  width: 200px;
+  height: 55px;
+  background-color: red;
+  border-radius: 15px 25px 5px 5px;
+  z-index: 3;
+  animation: 
+    drive 4s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    bounce 0.3s ease-in-out 13 alternate; /* Вибрация прекращается после остановки */
+}
+
+/* Кабина и стекло */
+.car::before {
+  content: "";
+  position: absolute;
+  left: 35px;
+  top: -35px;
+  width: 110px;
+  height: 35px;
+  background-color: aqua;
+  border-radius: 15px 25px 0 0;
+  border: 4px solid red;
+  border-bottom: none;
+}
+
+/* Два колеса через box-shadow */
+.car::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  left: 25px;
+  width: 40px;
+  height: 40px;
+  background-color: rgb(31, 31, 31);
+  border: 5px solid #666;
+  border-radius: 50%;
+  box-shadow: 110px 0 0 0 rgb(31, 31, 31);
+}
+
+/* Выезд слева и плавная остановка за 50px до правого края */
+@keyframes drive {
+  0% {
+    left: -200px;
+  }
+  100% {
+    /* 100vw (вся ширина экрана) - 200px (ширина машины) - 50px (отступ от правого края) */
+    left: calc(100vw - 250px);
+  }
+}
+
+/* Лёгкое покачивание при езде */
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-2px);
+  }
+}
+
+/* Плавная остановка разметки */
+@keyframes roadMove {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-800px);
+  }
+}
